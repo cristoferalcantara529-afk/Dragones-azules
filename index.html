@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Dragones Azules: guía escolar sobre adopción responsable, bienestar animal y atención del maltrato en el Estado de México.">
+  <title>Dragones Azules — Bienestar y protección animal</title>
+  <style>
+    :root{
+      --paper:#f5f4ef;--surface:#fffefa;--ink:#17231f;--muted:#68736d;
+      --line:#e2e5dc;--green:#315c4c;--green2:#dce9df;--blue:#dce8ee;
+      --gold:#c18b4b;--red:#a94b43;--shadow:0 18px 55px rgba(27,44,35,.08);
+      --radius:22px;--max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit}
+    button{font:inherit}
+    .shell{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(245,244,239,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,229,220,.8)}
+    .navwrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:760;letter-spacing:-.04em}
+    .brandmark{width:36px;height:36px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:19px}
+    .brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:-3px}
+    .navlinks{display:flex;align-items:center;gap:4px}
+    .navlinks a{font-size:13px;text-decoration:none;color:#58635d;padding:9px 11px;border-radius:99px;transition:.2s}
+    .navlinks a:hover,.navlinks a.active{background:var(--green2);color:var(--green)}
+    .nav-toggle{display:none;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;color:var(--ink)}
+    .hero{padding:78px 0 62px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-130px;top:-180px;background:radial-gradient(circle,rgba(199,220,204,.8),rgba(199,220,204,0) 68%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;position:relative;z-index:1}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--green);font-weight:800}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(42px,6vw,72px);line-height:.99;letter-spacing:-.065em;font-weight:760;margin:18px 0 22px;max-width:680px}
+    h1 em{font-style:normal;color:var(--green)}
+    .lead{font-size:18px;color:#5d6962;max-width:560px;line-height:1.7}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:999px;text-decoration:none;border:1px solid transparent;font-size:14px;font-weight:700;cursor:pointer;transition:transform .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .primary{background:var(--green);color:white}
+    .secondary{border-color:#cbd4cb;color:var(--green);background:rgba(255,255,255,.45)}
+    .hero-art{min-height:390px;border-radius:34px;background:linear-gradient(145deg,#dfe9df,#d8e5e8);position:relative;overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center}
+    .orb{position:absolute;border-radius:50%;border:1px solid rgba(49,92,76,.16)}
+    .orb.one{width:310px;height:310px}.orb.two{width:235px;height:235px}.orb.three{width:160px;height:160px}
+    .pet-illustration{position:relative;width:280px;height:270px;display:flex;align-items:center;justify-content:center;gap:0}
+    .pet{font-size:130px;filter:drop-shadow(0 16px 12px rgba(43,66,52,.14));position:relative}
+    .pet.cat{font-size:112px;margin-left:-35px;margin-top:32px}
+    .floating{position:absolute;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);padding:12px 15px;border:1px solid rgba(255,255,255,.8);border-radius:15px;box-shadow:0 8px 28px rgba(35,57,44,.08);font-size:12px;font-weight:700}
+    .floating.f1{left:22px;top:35px}.floating.f2{right:20px;bottom:35px}
+    .hero-note{font-size:12px;color:#68736d;margin-top:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+    .stat{background:rgba(255,254,250,.7);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+    .stat strong{display:block;font-size:24px;letter-spacing:-.05em;color:var(--green)}
+    .stat span{font-size:12px;color:var(--muted)}
+    section.content{padding:78px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px}
+    .section-head h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1.08;margin:8px 0 0}
+    .section-head p{max-width:460px;color:var(--muted);margin:0}
+    .soft{background:#ecefe8}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 6px 22px rgba(27,44,35,.035)}
+    .card .icon{width:44px;height:44px;border-radius:14px;background:var(--green2);display:grid;place-items:center;font-size:21px;margin-bottom:18px}
+    .card h3{font-size:18px;letter-spacing:-.03em;margin-bottom:8px}
+    .card p{font-size:14px;color:var(--muted);margin-bottom:0}
+    .card-link{display:block;text-decoration:none;transition:.2s}
+    .card-link:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .split{display:grid;grid-template-columns:.78fr 1.22fr;gap:42px;align-items:start}
+    .side-intro{position:sticky;top:110px}
+    .side-intro h2{font-size:40px;letter-spacing:-.06em;line-height:1.06;margin:12px 0}
+    .side-intro p{color:var(--muted)}
+    .tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:17px}
+    .tab{border:1px solid var(--line);background:transparent;color:#65716a;border-radius:999px;padding:9px 14px;font-size:13px;cursor:pointer}
+    .tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:white}
+    .tab-panel{display:none}.tab-panel.active{display:block;animation:rise .25s ease}
+    @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+    .info-block{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:12px}
+    .info-block h3{font-size:17px;margin-bottom:9px}
+    .info-block p,.info-block li{font-size:14px;color:#5f6b64}
+    .info-block ul{padding-left:20px;margin-bottom:0}
+    .step-list{counter-reset:step;list-style:none;padding:0;margin:0}
+    .step-list li{counter-increment:step;display:grid;grid-template-columns:42px 1fr;gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}
+    .step-list li:before{content:counter(step,decimal-leading-zero);font-size:12px;font-weight:800;color:var(--green);background:var(--green2);width:40px;height:40px;border-radius:13px;display:grid;place-items:center}
+    .step-list b{display:block;margin-bottom:3px}
+    .step-list span{font-size:14px;color:var(--muted)}
+    .checklist{display:grid;gap:11px}
+    .check{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:#59665f}
+    .check input{accent-color:var(--green);width:17px;height:17px;margin-top:3px}
+    .progress{height:8px;background:#e8ece5;border-radius:20px;overflow:hidden;margin:20px 0 8px}
+    .progress span{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+    .progress-label{font-size:12px;color:var(--muted)}
+    .notice{border-radius:18px;padding:18px 20px;background:#f3eadb;border:1px solid #ead9bc;color:#65533a;font-size:14px;margin:18px 0}
+    .notice strong{color:#4e402d}
+    .notice.danger{background:#f5e7e4;border-color:#ead0cb;color:#79443d}
+    .selector{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .choice{padding:15px 16px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:15px;cursor:pointer;color:var(--ink);font-size:14px}
+    .choice[aria-pressed="true"]{border-color:var(--green);background:var(--green2);color:var(--green);font-weight:700}
+    .answer{margin-top:14px;background:var(--green);color:white;border-radius:18px;padding:20px;min-height:110px}
+    .answer p{margin:6px 0 0;color:#e3eee6;font-size:14px}
+    .answer a{color:white}
+    .law-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .law-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+    .law-card .tag{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);font-weight:800}
+    .law-card h3{font-size:18px;margin:8px 0}
+    .law-card p{font-size:14px;color:var(--muted);margin:0}
+    .orgs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .org{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:21px}
+    .org h3{margin:7px 0;font-size:18px}
+    .org p{font-size:14px;color:var(--muted)}
+    .org a{font-size:13px;font-weight:700;color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+    .quiz{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
+    .quiz-q{font-weight:700;font-size:17px;margin-bottom:14px}
+    .quiz-options{display:grid;gap:8px}
+    .quiz-options button{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white;text-align:left;cursor:pointer;color:var(--ink);font-size:14px}
+    .quiz-options button:hover{border-color:var(--green)}
+    .quiz-options button.correct{background:#e1efe4;border-color:#9fc6a8}
+    .quiz-options button.wrong{background:#f6e8e5;border-color:#d9aaa2}
+    .quiz-result{font-size:13px;color:var(--muted);margin-top:12px;min-height:22px}
+    .sources{padding-left:20px}
+    .sources li{margin:13px 0;font-size:14px;color:var(--muted)}
+    .sources a{color:var(--green);font-weight:650;text-underline-offset:3px}
+    .team-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800;margin-bottom:6px}
+    .field input{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:11px 12px;font:inherit;font-size:14px;color:var(--ink)}
+    footer{background:#1e342b;color:#dce8df;padding:38px 0}
+    .footer-grid{display:flex;justify-content:space-between;gap:24px;align-items:center}
+    footer p{font-size:13px;color:#b8c9bd;margin:5px 0 0}
+    .to-top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:white;box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+    .to-top.show{opacity:1;pointer-events:auto}
+    .smallprint{font-size:12px;color:var(--muted)}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;left:20px;right:20px;top:65px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}
+      .navlinks.open{display:flex}.navlinks a{padding:12px}
+      .nav-toggle{display:block}.hero-grid,.split{grid-template-columns:1fr}
+      .hero{padding-top:55px}.hero-art{min-height:320px}.side-intro{position:static}
+      .cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:580px){
+      .shell{width:min(100% - 28px,var(--max))}
+      .hero{padding:44px 0 38px}h1{font-size:44px}.lead{font-size:16px}
+      .hero-art{min-height:270px}.pet{font-size:100px}.pet.cat{font-size:88px}
+      .stats{grid-template-columns:1fr 1fr;margin-top:28px}.stat:last-child{grid-column:span 2}
+      section.content{padding:55px 0}.section-head{display:block}.section-head p{margin-top:12px}
+      .cards,.law-grid,.orgs,.selector,.team-fields{grid-template-columns:1fr}
+      .card{padding:20px}.footer-grid{display:block}.footer-grid .brand{margin-bottom:15px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell navwrap">
+    <a class="brand" href="#inicio" aria-label="Dragones Azules, inicio">
+      <span class="brandmark">🐉</span><span>Dragones Azules<small>Proyecto PAEC · Jilotepec</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menú ☰</button>
+    <nav class="navlinks" id="navLinks" aria-label="Navegación principal">
+      <a href="#adopcion">Adopción</a><a href="#denuncia">Denuncia</a><a href="#apoyo">Apoyo</a>
+      <a href="#marco-legal">Marco legal</a><a href="#bienestar">Bienestar</a><a href="#protocolo">Protocolo</a><a href="#fuentes">Fuentes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="shell">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Escuela Preparatoria Oficial Anexa a la Normal de Jilotepec</div>
+          <h1>El cuidado también es una forma de <em>proteger.</em></h1>
+          <p class="lead">Una guía para tomar mejores decisiones por los animales: adoptar con responsabilidad, reconocer el maltrato y saber dónde pedir ayuda.</p>
+          <div class="actions">
+            <a class="btn primary" href="#adopcion">Explorar la guía <span>→</span></a>
+            <a class="btn secondary" href="#denuncia">Cómo denunciar</a>
+          </div>
+          <p class="hero-note">Proyecto escolar de información y orientación · Estado de México</p>
+        </div>
+        <div class="hero-art" aria-label="Ilustración de un perro y un gato">
+          <span class="orb one"></span><span class="orb two"></span><span class="orb three"></span>
+          <div class="pet-illustration"><span class="pet">🐶</span><span class="pet cat">🐱</span></div>
+          <div class="floating f1">Adoptar es comprometerse</div>
+          <div class="floating f2">Respeto · Salud · Bienestar</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>01</strong><span>Informarse antes de adoptar</span></div>
+        <div class="stat"><strong>02</strong><span>Reportar de manera segura</span></div>
+        <div class="stat"><strong>03</strong><span>Promover el trato digno</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content soft" aria-labelledby="explora-title">
+    <div class="shell">
+      <div class="section-head"><div><div class="eyebrow">Contenido del proyecto</div><h2 id="explora-title">Una guía para actuar mejor.</h2></div><p>Consulta cada tema según lo que necesites. La información está organizada para facilitar la lectura y encontrar orientación práctica.</p></div>
+      <div class="cards">
+        <a class="card card-link" href="#adopcion"><div class="icon">🏡</div><h3>Adopción responsable</h3><p>Preparación, proceso y compromisos que implica integrar un animal a la familia.</p></a>
+        <a class="card card-link" href="#denuncia"><div class="icon">📍</div><h3>Denuncia del maltrato</h3><p>Qué situaciones reportar, qué datos reunir y qué canales oficiales consultar.</p></a>
+        <a class="card card-link" href="#apoyo"><div class="icon">🤝</div><h3>Instituciones de apoyo</h3><p>Dependencias que pueden orientar, recibir reportes o intervenir según el caso.</p></a>
+        <a class="card card-link" href="#marco-legal"><div class="icon">⚖️</div><h3>Marco legal</h3><p>Normas relacionadas con la protección animal y las funciones de las autoridades.</p></a>
+        <a class="card card-link" href="#bienestar"><div class="icon">💚</div><h3>Bienestar cotidiano</h3><p>Recomendaciones de alimentación, salud, higiene, espacio y trato digno.</p></a>
+        <a class="card card-link" href="#protocolo"><div class="icon">🛡️</div><h3>Protocolo de actuación</h3><p>Pasos ordenados para ayudar sin exponerse a una situación peligrosa.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" id="adopcion">
+    <div class="shell split">
+      <div class="side-intro"><div class="eyebrow">01 · Antes de dar el paso</div><h2>Adoptar es una decisión para muchos años.</h2><p>Un animal de compañía necesita tiempo, atención, recursos y un entorno estable. La adopción debe ser una decisión familiar, no una compra impulsiva.</p>
+        <div class="notice"><strong>Idea principal</strong><br>Antes de elegir, piensa en las necesidades del animal y en los cambios que puede haber en tu hogar durante toda su vida.</div>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Temas de adopción">
+          <button class="tab" role="tab" aria-selected="true" data-tab="adop1">Antes de adoptar</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="adop2">Proceso</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="adop3">Primeros cuidados</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="adop4">Mi compromiso</button>
+        </div>
+        <div class="tab-panel active" id="adop1" role="tabpanel">
+          <div class="info-block"><h3>Evalúa si puedes asumir la responsabilidad</h3><ul>
+            <li>Confirma que todas las personas del hogar estén de acuerdo.</li>
+            <li>Considera el espacio, el tiempo disponible y las características del animal.</li>
+            <li>Calcula gastos de alimento, atención veterinaria, vacunas, higiene y emergencias.</li>
+            <li>Organiza quién lo cuidará durante viajes, mudanzas o cambios de rutina.</li>
+            <li>Infórmate sobre la esperanza de vida y necesidades propias de su especie y edad.</li>
+          </ul></div>
+          <div class="info-block"><h3>Evita adoptar por impulso</h3><p>La apariencia, una moda o un regalo sorpresa no son razones suficientes. Es preferible conocer al animal, preguntar por su historia y confirmar que su temperamento y necesidades sean compatibles con el hogar.</p></div>
+        </div>
+        <div class="tab-panel" id="adop2" role="tabpanel">
+          <ol class="step-list">
+            <li><div><b>Busca una opción responsable.</b><span>Acércate a un refugio, asociación o institución identificable. Pregunta por sus condiciones y proceso.</span></div></li>
+            <li><div><b>Conoce al animal.</b><span>Pregunta por edad aproximada, salud, comportamiento, vacunas y necesidades especiales.</span></div></li>
+            <li><div><b>Revisa los requisitos.</b><span>Algunas organizaciones realizan entrevista, visita, solicitud o carta de compromiso. Los requisitos varían.</span></div></li>
+            <li><div><b>Prepara el hogar.</b><span>Dispón de alimento adecuado, agua, cama, identificación y un espacio seguro.</span></div></li>
+            <li><div><b>Formaliza la adopción.</b><span>Lee los acuerdos y conserva los datos de contacto de la organización.</span></div></li>
+            <li><div><b>Agenda una revisión veterinaria.</b><span>Un profesional podrá revisar su estado general y establecer un plan de vacunación y desparasitación.</span></div></li>
+          </ol>
+        </div>
+        <div class="tab-panel" id="adop3" role="tabpanel">
+          <div class="info-block"><h3>Los primeros días requieren paciencia</h3><p>El cambio de ambiente puede generar inseguridad. Permite que el animal explore gradualmente, evita forzar el contacto y establece horarios estables de alimentación, descanso y actividad.</p></div>
+          <div class="info-block"><h3>Cuidados iniciales</h3><ul><li>Mantén agua limpia disponible.</li><li>Utiliza alimento apropiado para su especie y etapa de vida.</li><li>Identifica un médico veterinario y conserva su cartilla.</li><li>Coloca placa de identificación y asegura puertas, ventanas o patios.</li><li>Respeta sus tiempos de adaptación y necesidades de descanso.</li></ul></div>
+        </div>
+        <div class="tab-panel" id="adop4" role="tabpanel">
+          <div class="info-block">
+            <h3>Lista de preparación</h3><p>Marca los puntos que ya revisaste. El indicador se actualiza automáticamente.</p>
+            <div class="checklist" id="adoptionChecklist">
+              <label class="check"><input type="checkbox"> Mi familia está de acuerdo con la adopción.</label>
+              <label class="check"><input type="checkbox"> Tengo tiempo y espacio adecuados.</label>
+              <label class="check"><input type="checkbox"> Puedo cubrir alimentación y atención veterinaria.</label>
+              <label class="check"><input type="checkbox"> Conozco las necesidades del animal.</label>
+              <label class="check"><input type="checkbox"> Tengo un plan para viajes y emergencias.</label>
+              <label class="check"><input type="checkbox"> Me comprometo a no abandonarlo.</label>
+            </div>
+            <div class="progress"><span id="adoptionProgress"></span></div><div class="progress-label" id="adoptionProgressText">0 de 6 aspectos revisados</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content soft" id="denuncia">
+    <div class="shell split">
+      <div class="side-intro"><div class="eyebrow">02 · Reconocer y reportar</div><h2>Denunciar también es proteger.</h2><p>El maltrato puede presentarse como violencia directa o como negligencia. Si observas una situación preocupante, evita confrontaciones y busca orientación institucional.</p>
+        <div class="notice danger"><strong>Seguridad primero</strong><br>No ingreses a propiedades, no te enfrentes a posibles agresores y no manipules animales heridos o asustados.</div>
+      </div>
+      <div>
+        <div class="info-block"><h3>¿Qué situaciones pueden reportarse?</h3><ul><li>Agresiones físicas o actos de crueldad.</li><li>Abandono o falta persistente de agua y alimento.</li><li>Animales mantenidos en condiciones insalubres o sin resguardo adecuado.</li><li>Heridas o enfermedades sin atención.</li><li>Actividades que puedan constituir maltrato conforme a la normativa aplicable.</li></ul></div>
+        <div class="info-block"><h3>Información que conviene reunir</h3><div class="cards" style="grid-template-columns:repeat(2,1fr)">
+          <div><b>Ubicación</b><p>Dirección y referencias del sitio donde ocurren los hechos.</p></div>
+          <div><b>Descripción</b><p>Fecha, hora, qué ocurrió y cuántos animales están involucrados.</p></div>
+          <div><b>Características</b><p>Especie, color, tamaño y otras características observables.</p></div>
+          <div><b>Evidencia segura</b><p>Fotografías o videos obtenidos sin ponerse en riesgo ni invadir propiedad privada.</p></div>
+        </div></div>
+        <div class="info-block"><h3>Elige una situación para consultar la orientación</h3>
+          <div class="selector" id="reportChoices">
+            <button class="choice" aria-pressed="false" data-case="golpes">Agresión o lesiones</button>
+            <button class="choice" aria-pressed="false" data-case="abandono">Abandono o negligencia</button>
+            <button class="choice" aria-pressed="false" data-case="silvestre">Fauna silvestre</button>
+            <button class="choice" aria-pressed="false" data-case="urgente">Peligro inmediato</button>
+          </div>
+          <div class="answer" id="reportAnswer" aria-live="polite"><strong>Orientación general</strong><p>Selecciona una situación. La autoridad competente depende de los hechos y del tipo de animal involucrado.</p></div>
+        </div>
+        <p class="smallprint">Esta sección es informativa y no sustituye una denuncia formal ni asesoría jurídica. Confirma los medios vigentes directamente con la autoridad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" id="apoyo">
+    <div class="shell">
+      <div class="section-head"><div><div class="eyebrow">03 · A dónde acudir</div><h2>Instituciones y redes de apoyo.</h2></div><p>Las dependencias tienen competencias distintas. Antes de enviar información personal, verifica que estés en un sitio oficial y utiliza los canales publicados por la institución.</p></div>
+      <div class="orgs">
+        <article class="org"><span class="eyebrow">Estado de México</span><h3>PROPAEM</h3><p>La Procuraduría de Protección al Ambiente del Estado de México recibe y canaliza denuncias ambientales, incluidas las relacionadas con maltrato animal, conforme a sus atribuciones.</p><a href="https://propaem.edomex.gob.mx/" target="_blank" rel="noopener">Consultar sitio oficial ↗</a></article>
+        <article class="org"><span class="eyebrow">Estado de México</span><h3>Fiscalía General de Justicia</h3><p>Puede investigar hechos que posiblemente constituyan delitos. Si la situación puede ser un delito, consulta los canales oficiales de denuncia.</p><a href="https://fgjem.edomex.gob.mx/" target="_blank" rel="noopener">Consultar Fiscalía ↗</a></article>
+        <article class="org"><span class="eyebrow">Ámbito federal</span><h3>PROFEPA</h3><p>Atiende asuntos de competencia federal relacionados con la protección ambiental y la vida silvestre. No todos los casos de animales domésticos corresponden a esta institución.</p><a href="https://www.gob.mx/profepa" target="_blank" rel="noopener">Consultar PROFEPA ↗</a></article>
+        <article class="org"><span class="eyebrow">Ámbito federal</span><h3>SENASICA</h3><p>Trabaja en sanidad e inocuidad agroalimentaria y en la prevención, control y erradicación de enfermedades y plagas de los animales.</p><a href="https://www.gob.mx/senasica" target="_blank" rel="noopener">Consultar SENASICA ↗</a></article>
+      </div>
+      <div class="notice"><strong>Apoyo cercano en Jilotepec</strong><br>Para un caso local, también puedes consultar al Ayuntamiento y preguntar qué área municipal recibe reportes de bienestar o control animal. No se incluye un refugio local como contacto confirmado porque no se cuenta aquí con un directorio vigente verificado.</div>
+    </div>
+  </section>
+
+  <section class="content soft" id="marco-legal">
+    <div class="shell">
+      <div class="section-head"><div><div class="eyebrow">04 · Normas y responsabilidades</div><h2>El marco legal importa.</h2></div><p>La protección animal se aborda mediante disposiciones federales, estatales y municipales. La norma aplicable depende de la especie, los hechos y la autoridad competente.</p></div>
+      <div class="law-grid">
+        <article class="law-card"><span class="tag">Estado de México</span><h3>Código para la Biodiversidad del Estado de México</h3><p>Incluye disposiciones sobre protección y bienestar animal en el Libro Sexto. Establece obligaciones y atribuciones para la atención de asuntos de bienestar animal en la entidad.</p></article>
+        <article class="law-card"><span class="tag">Estado de México</span><h3>Código Penal del Estado de México</h3><p>Contiene disposiciones penales relacionadas con actos de maltrato animal. La investigación y aplicación penal corresponde a las autoridades competentes.</p></article>
+        <article class="law-card"><span class="tag">Federal</span><h3>Ley General de Vida Silvestre</h3><p>Regula la conservación y el aprovechamiento sustentable de la vida silvestre y su hábitat. Es relevante cuando el caso involucra ejemplares de fauna silvestre.</p></article>
+        <article class="law-card"><span class="tag">Federal</span><h3>Ley Federal de Sanidad Animal</h3><p>Establece bases para el diagnóstico, prevención, control y erradicación de enfermedades y plagas que afectan a los animales, así como aspectos de sanidad animal.</p></article>
+      </div>
+      <div class="info-block" style="margin-top:15px"><h3>¿Qué autoridad interviene?</h3>
+        <ul><li><b>PROPAEM:</b> recibe y canaliza denuncias dentro de sus atribuciones ambientales y de protección animal.</li><li><b>Fiscalía:</b> investiga hechos que puedan constituir delitos.</li><li><b>Ayuntamiento:</b> puede intervenir en asuntos previstos por la normativa y los reglamentos municipales.</li><li><b>PROFEPA:</b> interviene en materias ambientales federales, incluida la vida silvestre.</li></ul>
+      </div>
+      <p class="smallprint">Nota de actualización: se evita presentar como vigente una reforma o ley estatal sin enlazar su publicación oficial. Consulta siempre la versión más reciente de la Gaceta del Gobierno y de los portales legislativos.</p>
+    </div>
+  </section>
+
+  <section class="content" id="bienestar">
+    <div class="shell">
+      <div class="section-head"><div><div class="eyebrow">05 · Cuidados diarios</div><h2>El bienestar se construye todos los días.</h2></div><p>El cuidado responsable no se limita a dar alimento. También incluye salud, higiene, seguridad, actividad y un trato respetuoso.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">🥣</div><h3>Alimentación</h3><p>Ofrece alimento completo y apropiado para la especie, edad y condición del animal. Evita darle alimentos que puedan ser tóxicos.</p></article>
+        <article class="card"><div class="icon">💧</div><h3>Agua</h3><p>Mantén agua limpia y fresca disponible. Lava con frecuencia el recipiente para evitar suciedad.</p></article>
+        <article class="card"><div class="icon">🩺</div><h3>Salud</h3><p>Acude con un médico veterinario para revisiones, vacunación, desparasitación y atención cuando notes cambios.</p></article>
+        <article class="card"><div class="icon">🧽</div><h3>Higiene</h3><p>Limpia sus recipientes, cama y espacio. La higiene ayuda a prevenir enfermedades y mejora su comodidad.</p></article>
+        <article class="card"><div class="icon">🏠</div><h3>Espacio seguro</h3><p>Proporciona resguardo del sol, frío y lluvia, además de un espacio donde pueda descansar sin riesgos.</p></article>
+        <article class="card"><div class="icon">🧩</div><h3>Actividad y estímulos</h3><p>Incluye juego, ejercicio adecuado y oportunidades para explorar según sus necesidades y capacidades.</p></article>
+        <article class="card"><div class="icon">💚</div><h3>Trato digno</h3><p>Evita golpes, castigos físicos, gritos y abandono. El manejo debe basarse en paciencia y respeto.</p></article>
+        <article class="card"><div class="icon">🪪</div><h3>Prevención</h3><p>Usa identificación, evita que deambule sin supervisión y consulta sobre esterilización con personal veterinario.</p></article>
+        <article class="card"><div class="icon">🌦️</div><h3>Atención al entorno</h3><p>Adapta los cuidados al clima y a las condiciones del lugar. Nunca lo dejes dentro de un vehículo cerrado.</p></article>
+      </div>
+      <div class="quiz" style="margin-top:26px">
+        <div class="eyebrow">Comprueba lo aprendido</div><h3 style="font-size:23px;letter-spacing:-.04em;margin:7px 0 18px">Mini cuestionario</h3>
+        <div id="quizArea">
+          <div class="quiz-q" id="quizQuestion">¿Qué debe estar disponible para el animal durante el día?</div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+        </div>
+        <button class="btn secondary" id="quizNext" style="margin-top:12px" hidden>Siguiente pregunta →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="content soft" id="protocolo">
+    <div class="shell split">
+      <div class="side-intro"><div class="eyebrow">06 · Actuar con responsabilidad</div><h2>Ayudar sí. Ponerte en riesgo, no.</h2><p>Un protocolo ordenado permite comunicar los hechos con mayor claridad y facilita que las autoridades valoren el caso.</p></div>
+      <div>
+        <ol class="step-list">
+          <li><div><b>Protegerse.</b><span>Mantén una distancia segura. No confrontes a la persona involucrada ni ingreses a un lugar privado.</span></div></li>
+          <li><div><b>Observar y documentar.</b><span>Anota fecha, hora, ubicación y descripción objetiva. Obtén evidencia solo si puedes hacerlo de forma segura y legal.</span></div></li>
+          <li><div><b>Reportar.</b><span>Contacta a la autoridad que corresponda. En el Estado de México puedes consultar el portal oficial de PROPAEM para conocer el canal vigente.</span></div></li>
+          <li><div><b>Solicitar apoyo especializado.</b><span>Cuando sea posible, pide orientación a personal veterinario, autoridades o una organización responsable.</span></div></li>
+          <li><div><b>Conservar el folio.</b><span>Guarda el comprobante o número de seguimiento y pregunta si hace falta aportar información adicional.</span></div></li>
+          <li><div><b>Dar seguimiento y prevenir.</b><span>Consulta el estado del reporte por los medios oficiales y comparte información verificada para prevenir nuevos casos.</span></div></li>
+        </ol>
+        <div class="notice danger"><strong>Si existe una emergencia que pone en peligro inmediato a una persona, llama al 911.</strong> Este número es para emergencias; no sustituye el canal ordinario de denuncia de maltrato animal.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" id="fuentes">
+    <div class="shell split">
+      <div class="side-intro"><div class="eyebrow">07 · Consulta y verificación</div><h2>Fuentes de información.</h2><p>Se priorizan documentos y portales institucionales. Los enlaces permiten consultar directamente la información y revisar posibles actualizaciones.</p></div>
+      <div>
+        <ol class="sources">
+          <li><b>Gobierno del Estado de México.</b> <i>Código para la Biodiversidad del Estado de México</i>, versión publicada en el portal de legislación estatal. <a href="https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/cod/vig/codvig009.pdf" target="_blank" rel="noopener">Consultar documento oficial ↗</a></li>
+          <li><b>Gobierno del Estado de México.</b> <i>Procedimiento de atención, calificación y/o canalización de denuncias en materia de fauna</i>. <a href="https://cemer.edomex.gob.mx/sites/cemer.edomex.gob.mx/files/files/AIR%202022/099/PROCEDIMIENTO.pdf" target="_blank" rel="noopener">Consultar procedimiento ↗</a></li>
+          <li><b>Cámara de Diputados.</b> <i>Ley General de Vida Silvestre</i>, texto vigente publicado en Leyes Federales. <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_General_de_Vida_Silvestre.pdf" target="_blank" rel="noopener">Consultar ley ↗</a></li>
+          <li><b>Cámara de Diputados.</b> <i>Ley Federal de Sanidad Animal</i>. <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFSA.pdf" target="_blank" rel="noopener">Consultar ley ↗</a></li>
+          <li><b>PROPAEM.</b> Portal institucional de la Procuraduría de Protección al Ambiente del Estado de México. <a href="https://propaem.edomex.gob.mx/" target="_blank" rel="noopener">Consultar portal ↗</a></li>
+          <li><b>Fiscalía General de Justicia del Estado de México.</b> Portal institucional y servicios de atención. <a href="https://fgjem.edomex.gob.mx/" target="_blank" rel="noopener">Consultar portal ↗</a></li>
+          <li><b>PROFEPA.</b> Portal oficial de la Procuraduría Federal de Protección al Ambiente. <a href="https://www.gob.mx/profepa" target="_blank" rel="noopener">Consultar portal ↗</a></li>
+          <li><b>SENASICA.</b> Portal oficial del Servicio Nacional de Sanidad, Inocuidad y Calidad Agroalimentaria. <a href="https://www.gob.mx/senasica" target="_blank" rel="noopener">Consultar portal ↗</a></li>
+        </ol>
+        <div class="info-block"><h3>Datos del equipo</h3><p>Completa estos campos antes de entregar la página. Puedes escribir los nombres y el grupo directamente.</p>
+          <div class="team-fields">
+            <div class="field"><label for="teamNames">Integrantes</label><input id="teamNames" placeholder="Nombre(s) del equipo"></div>
+            <div class="field"><label for="teamGroup">Grado y grupo</label><input id="teamGroup" placeholder="Ej. 5.º semestre, grupo ___"></div>
+            <div class="field"><label for="school">Plantel</label><input id="school" value="Escuela Preparatoria Oficial Anexa a la Normal de Jilotepec"></div>
+            <div class="field"><label for="date">Fecha de entrega</label><input id="date" placeholder="Día / mes / año"></div>
+          </div>
+          <p class="smallprint" style="margin-top:12px">Los datos se muestran en esta página mientras está abierta; no se envían a ningún servidor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="shell footer-grid">
+    <div><a class="brand" href="#inicio" style="color:white"><span class="brandmark" style="background:#dce9df;color:#315c4c">🐉</span><span>Dragones Azules<small style="color:#b8c9bd">Bienestar y protección animal</small></span></a><p>Proyecto escolar PAEC · Jilotepec, Estado de México</p></div>
+    <div><p>“El bienestar animal es una responsabilidad compartida: informar también es proteger.”</p><p>Material informativo con fines educativos.</p></div>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="Volver al inicio">↑</button>
+
+<script>
+  // Navegación móvil
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const opened = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(opened));
+    navToggle.textContent = opened ? 'Cerrar ✕' : 'Menú ☰';
+  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded','false');
+    navToggle.textContent = 'Menú ☰';
+  }));
+
+  // Pestañas de adopción
+  document.querySelectorAll('[data-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-tab]').forEach(t => t.setAttribute('aria-selected','false'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.setAttribute('aria-selected','true');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Lista de preparación para adoptar
+  const checks = [...document.querySelectorAll('#adoptionChecklist input')];
+  const progress = document.getElementById('adoptionProgress');
+  const progressText = document.getElementById('adoptionProgressText');
+  function updateProgress(){
+    const count = checks.filter(c => c.checked).length;
+    progress.style.width = (count / checks.length * 100) + '%';
+    progressText.textContent = `${count} de ${checks.length} aspectos revisados`;
+  }
+  checks.forEach(c => c.addEventListener('change', updateProgress));
+
+  // Orientación interactiva para situaciones de maltrato
+  const caseInfo = {
+    golpes: ['Agresión o lesiones', 'No confrontes a la persona involucrada. Registra la ubicación y una descripción objetiva. Consulta a PROPAEM y, si los hechos pueden constituir un delito, a la Fiscalía del Estado de México. <a href="https://propaem.edomex.gob.mx/" target="_blank" rel="noopener">PROPAEM</a> · <a href="https://fgjem.edomex.gob.mx/" target="_blank" rel="noopener">Fiscalía</a>'],
+    abandono: ['Abandono o negligencia', 'Anota el domicilio exacto y describe las condiciones observadas (agua, alimento, resguardo e higiene). Consulta el canal vigente de denuncia de PROPAEM o el área municipal competente. <a href="https://propaem.edomex.gob.mx/" target="_blank" rel="noopener">Portal PROPAEM</a>'],
+    silvestre: ['Fauna silvestre', 'Evita capturar, transportar o manipular al ejemplar. Consulta a PROFEPA, autoridad federal competente en asuntos de vida silvestre. <a href="https://www.gob.mx/profepa" target="_blank" rel="noopener">Portal PROFEPA</a>'],
+    urgente: ['Peligro inmediato', 'Aléjate de la situación y pide ayuda. Si existe una emergencia que pone en riesgo inmediato a una persona, llama al 911. Para el reporte de maltrato animal, consulta después a la autoridad competente.']
+  };
+  document.querySelectorAll('[data-case]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-case]').forEach(b => b.setAttribute('aria-pressed','false'));
+      button.setAttribute('aria-pressed','true');
+      const [title, description] = caseInfo[button.dataset.case];
+      document.getElementById('reportAnswer').innerHTML = `<strong>${title}</strong><p>${description}</p>`;
+    });
+  });
+
+  // Cuestionario
+  const questions = [
+    {q:'¿Qué debe estar disponible para el animal durante el día?',o:['Agua limpia y fresca','Agua solo después de jugar','No necesita agua si come alimento húmedo'],a:0,why:'El agua limpia debe estar disponible y el recipiente debe mantenerse en buenas condiciones.'},
+    {q:'¿Qué conviene hacer al observar un posible caso de maltrato?',o:['Confrontar a la persona','Protegerse, registrar datos y reportar','Entrar a la propiedad para rescatar al animal'],a:1,why:'La seguridad es prioritaria. La intervención corresponde a las autoridades y especialistas.'},
+    {q:'¿Qué implica una adopción responsable?',o:['Elegir por apariencia','Regalar un animal sin consultar','Asumir cuidados, gastos y compromiso a largo plazo'],a:2,why:'Adoptar requiere preparación y responsabilidad durante toda la vida del animal.'}
+  ];
+  let questionIndex = 0, score = 0, answered = false;
+  const qText = document.getElementById('quizQuestion');
+  const qOptions = document.getElementById('quizOptions');
+  const qResult = document.getElementById('quizResult');
+  const qNext = document.getElementById('quizNext');
+  function renderQuestion(){
+    const item = questions[questionIndex];
+    qText.textContent = item.q; qOptions.innerHTML = ''; qResult.textContent = ''; answered = false;
+    item.o.forEach((option,index) => {
+      const b = document.createElement('button'); b.textContent = option;
+      b.addEventListener('click', () => {
+        if(answered) return; answered = true;
+        [...qOptions.children].forEach((el,i) => {
+          el.disabled = true;
+          if(i === item.a) el.classList.add('correct');
+          else if(i === index) el.classList.add('wrong');
+        });
+        if(index === item.a) score++;
+        qResult.textContent = (index === item.a ? 'Correcto. ' : 'No es la opción adecuada. ') + item.why;
+        qNext.hidden = false;
+        qNext.textContent = questionIndex === questions.length - 1 ? 'Ver resultado' : 'Siguiente pregunta →';
+      });
+      qOptions.appendChild(b);
+    });
+  }
+  qNext.addEventListener('click', () => {
+    if(questionIndex < questions.length - 1){ questionIndex++; renderQuestion(); qNext.hidden = true; }
+    else { qText.textContent = `Resultado: ${score} de ${questions.length}`; qOptions.innerHTML = ''; qResult.textContent = score === questions.length ? '¡Excelente! Repasaste los conceptos principales.' : 'Vuelve a revisar la guía y puedes intentarlo de nuevo.'; qNext.textContent = 'Repetir cuestionario'; qNext.hidden = false; qNext.onclick = () => {questionIndex=0;score=0;qNext.hidden=true;qNext.onclick=null;renderQuestion();}; }
+  });
+  renderQuestion();
+
+  // Botón volver arriba y estado de navegación
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTop.classList.toggle('show', window.scrollY > 500);
+    let current = 'inicio';
+    document.querySelectorAll('main section[id]').forEach(section => {
+      if(window.scrollY >= section.offsetTop - 130) current = section.id;
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  });
+  toTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
